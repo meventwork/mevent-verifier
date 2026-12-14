@@ -1,0 +1,16 @@
+{
+  "name": "mevent-verifier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@ethereumjs/mpt": "10.1.2",
+    "@ethereumjs/rlp": "10.1.2"
+  }
+}

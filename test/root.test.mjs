@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {RLP} from '@ethereumjs/rlp';import {receiptRoot,compareReceiptRoot} from '../src/receipt-root.mjs';
+const bytes=x=>'0x'+Buffer.from(x).toString('hex');const a=bytes(RLP.encode([1,21000,new Uint8Array(256),[]]));const b='0x02'+Buffer.from(RLP.encode([1,42000,new Uint8Array(256),[]])).toString('hex');
+test('canonical empty trie constant',async()=>assert.equal(await receiptRoot([]),'0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421'));
+test('ordered set matches root; trust boundary explicit',async()=>{const root=await receiptRoot([a,b]);const r=await compareReceiptRoot([a,b],root);assert.equal(r.matches,true);assert.equal(r.headerAuthenticated,false)});
+test('omitted and reordered receipts do not match',async()=>{const root=await receiptRoot([a,b]);for(const x of [[a],[b,a],[a,a]])assert.equal((await compareReceiptRoot(x,root)).matches,false)});
+test('invalid bytes and roots rejected',async()=>{await assert.rejects(receiptRoot(['0x']));await assert.rejects(compareReceiptRoot([],'0x01'))});
